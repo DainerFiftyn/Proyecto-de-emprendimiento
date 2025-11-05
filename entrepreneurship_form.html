@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proyecto - Productos con Aceite Reciclado (Encuesta)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin: 18px; line-height: 1.45; color: #111; }
+    header { text-align: center; margin-bottom: 24px; }
+    h1 { font-size: 1.6rem; margin: 0; }
+    h2 { font-size: 1.2rem; margin-top: 18px; }
+    .card { border: 1px solid #e6e6e6; padding: 16px; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], input[type="number"], textarea, select, .small-input { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .inline { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .criteria-table { width:100%; border-collapse: collapse; margin-top:12px; }
+    .criteria-table th, .criteria-table td { border:1px solid #ddd; padding:8px; text-align:left; }
+    .criteria-table th { background:#f7f7f7; }
+    .actions { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+    button { padding:8px 12px; border-radius:8px; border:0; cursor:pointer; background:#2b6cb0; color:white; font-weight:600; }
+    button.secondary { background:#6b7280; }
+    .total { font-weight:800; font-size:1.1rem; }
+    footer { margin-top: 24px; text-align:center; color:#666; font-size:0.9rem; }
+    .small { font-size:0.9rem; color:#444; }
+    .note { font-size:0.9rem; color:#666; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Proyecto de Emprendimiento: Productos con Aceite Reciclado</h1>
+    <div class="small">Institución Educativa Manuel Rosado Iguarán — Maicao, La Guajira</div>
+  </header>
+
+  <section class="card" id="project-summary">
+    <h2>Descripción del proyecto</h2>
+    <p>El presente proyecto nace en la Institución Educativa Manuel Rosado Iguarán de Maicao – La Guajira, con el propósito de transformar el aceite usado en productos útiles y ecológicos como jabón, shampoo, velas y cremas. Con esta iniciativa buscamos cuidar el medio ambiente, reducir la contaminación y generar conciencia en la comunidad educativa, al mismo tiempo que se fomenta el espíritu emprendedor en los estudiantes.</p>
+
+    <h3>Planteamiento del problema</h3>
+    <p>En la comunidad se desecha una gran cantidad de aceite de cocina usado de forma inadecuada, lo que contamina agua, suelos y afecta la salud ambiental. Ante esta situación, surge la necesidad de buscar una alternativa que permita reutilizar este residuo, convirtiéndolo en productos de uso cotidiano que aporten beneficios a la comunidad.</p>
+
+    <h3>Justificación</h3>
+    <ul>
+      <li>Contribuye a reducir la contaminación.</li>
+      <li>Promueve la cultura del reciclaje.</li>
+      <li>Desarrolla competencias de emprendimiento en los estudiantes.</li>
+      <li>Genera productos útiles para la comunidad escolar.</li>
+      <li>Aporta un beneficio económico al comercializar los productos.</li>
+    </ul>
+
+    <h3>Objetivos</h3>
+    <p><strong>General:</strong> Transformar aceite usado en productos de higiene y cuidado personal, fomentando el emprendimiento sostenible en la Institución Educativa Manuel Rosado Iguarán de Maicao – La Guajira.</p>
+    <p><strong>Específicos:</strong></p>
+    <ul>
+      <li>Recolectar aceite usado en la comunidad educativa.</li>
+      <li>Elaborar jabón, shampoo, velas y cremas con aceite reciclado.</li>
+      <li>Sensibilizar a estudiantes y familias sobre el cuidado del medio ambiente.</li>
+      <li>Comercializar los productos dentro de la institución educativa.</li>
+    </ul>
+
+    <h3>Metodología (resumen)</h3>
+    <ol>
+      <li>Recolección del aceite usado en la comunidad.</li>
+      <li>Filtrado y limpieza del aceite.</li>
+      <li>Elaboración de productos mediante recetas seguras.</li>
+      <li>Pruebas básicas de calidad.</li>
+      <li>Diseño de marca y empaque.</li>
+      <li>Venta en la institución educativa.</li>
+    </ol>
+
+    <h3>Impacto esperado</h3>
+    <p>Impacto ambiental, social y económico: reducción de contaminación, mayor conciencia ecológica y generación de ingresos para los estudiantes.</p>
+  </section>
+
+  <form id="survey-form" class="card" onsubmit="return false;">
+    <h2>Formulario / Evaluación (encuesta interactiva)</h2>
+
+    <div class="grid">
+      <div>
+        <label for="project-name">Nombre del Proyecto</label>
+        <input id="project-name" name="projectName" type="text" placeholder="Ej: Jabones Manuela" value="Productos con Aceite Reciclado" />
+      </div>
+
+      <div>
+        <label>Grado</label>
+        <div class="inline" id="grades">
+          <label><input type="checkbox" name="grade" value="6"> 6°</label>
+          <label><input type="checkbox" name="grade" value="7"> 7°</label>
+          <label><input type="checkbox" name="grade" value="8"> 8°</label>
+          <label><input type="checkbox" name="grade" value="9"> 9°</label>
+          <label><input type="checkbox" name="grade" value="10"> 10°</label>
+          <label><input type="checkbox" name="grade" value="11"> 11°</label>
+        </div>
+      </div>
+
+      <div>
+        <label>Área de Emprendimiento</label>
+        <select id="area" name="area">
+          <option value="Gastronomía">Gastronomía (6° y 7°)</option>
+          <option value="Productos de aseo">Productos de aseo y uso (8° y 9°)</option>
+          <option value="Productos reciclados" selected>Productos reciclados (10° y 11°)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="members">Integrantes del grupo</label>
+        <input id="members" name="members" type="text" placeholder="Nombres separados por coma" />
+      </div>
+
+      <div>
+        <label for="teacher">Docente guía</label>
+        <input id="teacher" name="teacher" type="text" value="Luís Alberto Hernández Fontalvo" />
+      </div>
+
+      <div>
+        <label for="date">Fecha y lugar</label>
+        <input id="date" name="date" type="text" placeholder="Ej: 21/10/2025 - Institución Educativa Manuel Rosado Iguarán" />
+      </div>
+    </div>
+
+    <h3 style="margin-top:16px;">Criterios de Evaluación (puntaje 0 - 10)</h3>
+    <table class="criteria-table" aria-label="Criterios">
+      <thead>
+        <tr>
+          <th style="width:45%;">Criterio</th>
+          <th>Descripción</th>
+          <th style="width:110px;">Puntaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Creatividad e Innovación</td>
+          <td>Originalidad del producto, propuesta única y diferente.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="creatividad" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Presentación del Producto</td>
+          <td>Imagen, empaque, decoración del stand, higiene y orden.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="presentacion" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Explicación del Proyecto</td>
+          <td>Claridad al exponer el proceso de elaboración y propósito del producto.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="explicacion" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Viabilidad del Emprendimiento</td>
+          <td>Posibilidades reales de producción, venta y sostenibilidad.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="viabilidad" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Trabajo en Equipo</td>
+          <td>Cooperación, organización y distribución de tareas entre los integrantes.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="equipo" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Materiales Utilizados</td>
+          <td>Uso adecuado de recursos; reciclaje o aprovechamiento responsable.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="materiales" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Innovación Social o Ambiental</td>
+          <td>Aporte al bienestar social, cuidado del medio ambiente o solución de una necesidad.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="innovacion" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Degustación o Demostración</td>
+          <td>Presentación del producto terminado o prueba del mismo.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="demostracion" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Creatividad en el Nombre y Publicidad</td>
+          <td>Diseño del nombre, logotipo, lema o estrategias de promoción.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="publicidad" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td>Comunicación y Actitud Emprendedora</td>
+          <td>Seguridad, entusiasmo y dominio del tema durante la presentación.</td>
+          <td><input class="small-input" type="number" min="0" max="10" step="1" value="0" data-key="actitud" oninput="recalc()"></td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align:right;"><strong>TOTAL</strong></td>
+          <td class="total" id="total-score">0 / 100</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Observaciones del Jurado</h3>
+    <textarea id="observations" rows="5" placeholder="Anotar observaciones importantes..." ></textarea>
+
+    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px;">
+        <label for="final-grade">Calificación Final (0 - 100)</label>
+        <input id="final-grade" type="number" min="0" max="100" step="1" />
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <label for="jury-sign">Firma del Jurado (nombre)</label>
+        <input id="jury-sign" type="text" placeholder="Nombre y firma (digital)" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" onclick="downloadJSON()">Descargar respuestas (JSON)</button>
+      <button type="button" class="secondary" onclick="downloadCSV()">Descargar respuestas (CSV)</button>
+      <button type="button" class="secondary" onclick="fillSample()">Rellenar ejemplo</button>
+      <button type="button" onclick="resetForm()">Limpiar formulario</button>
+      <button type="button" onclick="window.print()" class="secondary">Imprimir</button>
+    </div>
+
+    <p class="note">Nota: Al usar "Descargar respuestas" obtendrás un archivo con todas las respuestas. Si quieres centralizar respuestas en la nube, sube este archivo a tu Google Drive o integra el HTML en un servidor que recoja los envíos.</p>
+  </form>
+
+  <footer>
+    Generado por ChatGPT — Encuesta interactiva para evaluación de proyecto escolar.
+  </footer>
+
+<script>
+function recalc(){
+  const inputs = document.querySelectorAll('input[type="number"][data-key]');
+  let sum = 0;
+  inputs.forEach(i=>{
+    const v = parseInt(i.value) || 0;
+    // clamp
+    const val = Math.max(0, Math.min(10, v));
+    sum += val;
+  });
+  document.getElementById('total-score').textContent = sum + ' / 100';
+  document.getElementById('final-grade').value = sum;
+}
+
+function collectData(){
+  const form = {};
+  form.projectName = document.getElementById('project-name').value;
+  form.grades = Array.from(document.querySelectorAll('#grades input[type="checkbox"]:checked')).map(n=>n.value);
+  form.area = document.getElementById('area').value;
+  form.members = document.getElementById('members').value;
+  form.teacher = document.getElementById('teacher').value;
+  form.datePlace = document.getElementById('date').value;
+  const inputs = document.querySelectorAll('input[type="number"][data-key]');
+  form.criteria = {};
+  inputs.forEach(i=>{
+    form.criteria[i.dataset.key] = parseInt(i.value) || 0;
+  });
+  form.total = Object.values(form.criteria).reduce((a,b)=>a+b,0);
+  form.observations = document.getElementById('observations').value;
+  form.finalGrade = parseInt(document.getElementById('final-grade').value) || form.total;
+  form.jury = document.getElementById('jury-sign').value;
+  form.generatedAt = new Date().toISOString();
+  return form;
+}
+
+function downloadJSON(){
+  const data = collectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (data.projectName || 'respuestas') + '_respuestas.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function downloadCSV(){
+  const d = collectData();
+  // simple flat CSV: key,value
+  let lines = [];
+  lines.push(['field','value'].join(','));
+  lines.push(['projectName', `"${d.projectName.replace(/"/g,'""')}"`].join(','));
+  lines.push(['grades', `"${d.grades.join(';')}"`].join(','));
+  lines.push(['area', `"${d.area}"`].join(','));
+  lines.push(['members', `"${d.members.replace(/"/g,'""')}"`].join(','));
+  lines.push(['teacher', `"${d.teacher.replace(/"/g,'""')}"`].join(','));
+  lines.push(['datePlace', `"${(d.datePlace||'').replace(/"/g,'""')}"`].join(','));
+  for(const k in d.criteria){
+    lines.push([`criteria_${k}`, d.criteria[k]].join(','));
+  }
+  lines.push(['total', d.total].join(','));
+  lines.push(['observations', `"${(d.observations||'').replace(/"/g,'""')}"`].join(','));
+  lines.push(['finalGrade', d.finalGrade].join(','));
+  lines.push(['jury', `"${(d.jury||'').replace(/"/g,'""')}"`].join(','));
+  lines.push(['generatedAt', d.generatedAt].join(','));
+
+  const blob = new Blob([lines.join('\\n')], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (d.projectName || 'respuestas') + '_respuestas.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function resetForm(){
+  if(!confirm('¿Limpiar el formulario? Se borrarán los datos actuales.')) return;
+  document.getElementById('survey-form').reset();
+  // reset numeric inputs
+  const inputs = document.querySelectorAll('input[type="number"][data-key]');
+  inputs.forEach(i=> i.value = 0);
+  recalc();
+}
+
+function fillSample(){
+  document.getElementById('members').value = 'Ana Pérez, Juan Gómez';
+  const grades = document.querySelectorAll('#grades input[type="checkbox"]');
+  grades.forEach(g=> g.checked = false);
+  grades[5].checked = true; // 11°
+  document.getElementById('area').value = 'Productos reciclados';
+  document.getElementById('teacher').value = 'Luís Alberto Hernández Fontalvo';
+  document.getElementById('date').value = '21/10/2025 - Institución Educativa Manuel Rosado Iguarán';
+  // sample scores
+  const sample = {creatividad:8,presentacion:7,explicacion:9,viabilidad:8,equipo:9,materiales:7,innovacion:9,demostracion:6,publicidad:7,actitud:8};
+  for(const k in sample){
+    const el = document.querySelector('input[data-key="'+k+'"]');
+    if(el) el.value = sample[k];
+  }
+  document.getElementById('observations').value = 'Proyecto con buena viabilidad. Mejorar empaque.';
+  document.getElementById('jury-sign').value = 'Jurado Ejemplo';
+  recalc();
+}
+
+// initialize
+recalc();
+</script>
+</body>
+</html>
